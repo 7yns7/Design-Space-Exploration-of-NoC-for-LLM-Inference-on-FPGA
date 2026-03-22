@@ -1,0 +1,303 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% Placeholder helper for figures without final assets yet.
+\newcommand{\placeholderfigure}[2]{
+\begin{figure}[t]
+\centering
+\fbox{
+\parbox[c][4.4cm][c]{0.95\columnwidth}{
+\centering
+\textbf{Placeholder Figure}\\
+#2
+}
+}
+\caption{#1}
+\label{fig:#2}
+\end{figure}
+}
+
+\title{Automated Design Space Exploration of an AXI NoC 8x8\\
+for TinyStories-15M Inference on ZedBoard}
+
+\author{
+\IEEEauthorblockN{First Author}
+\IEEEauthorblockA{
+Department / Lab\\
+Institution\\
+City, Country\\
+email@domain.com
+}
+\and
+\IEEEauthorblockN{Second Author}
+\IEEEauthorblockA{
+Department / Lab\\
+Institution\\
+City, Country\\
+email@domain.com
+}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper presents an end-to-end hardware/software design space exploration (DSE) flow for accelerating TinyStories-15M inference on a ZedBoard (Zynq-7020). The framework jointly explores AXI NoC/crossbar parameters and HLS kernel parameters, then validates candidate designs through synthesis, implementation, and board-level execution. The flow integrates Vivado HLS, Vivado block design generation, XSCT application build, JTAG programming, and UART benchmark parsing. Across an aggregated campaign of 39 board-level runs and 202 full-system design points, 22 configurations completed successfully. The best measured configuration, \texttt{full\_0344}, achieved 114.3 MHz post-route Fmax, 86.8\% LUT utilization, 43.6\% DSP utilization, 2.761 W total power, and 1930 mTokens/s on a 9-token prompt with 20 generated tokens, compared with 1167 mTokens/s for a CPU-only reference path. These results show that automated co-optimization of the interconnect and kernel micro-architecture is necessary to identify viable acceleration points on a resource-constrained FPGA.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Design Space Exploration, FPGA, Zynq-7020, AXI NoC, HLS, TinyStories, LLM Inference
+\end{IEEEkeywords}
+
+\section{Introduction}
+Running language model inference on low-cost FPGA platforms is challenging due to tight resource and memory constraints. In this project, TinyStories-15M inference is deployed on ZedBoard using a heterogeneous architecture composed of ARM processing system (PS), custom HLS matrix multiplication accelerators, and an AXI interconnect configured as a NoC-style fabric.
+
+The main problem is not only implementing one hardware design, but searching a large combinatorial space where timing, resource usage, and runtime performance interact non-linearly. A purely manual approach is slow and often leads to invalid points (e.g., LUT over-utilization) or poor performance-per-watt.
+
+This paper contributes:
+\begin{itemize}
+\item A complete automated DSE pipeline from HLS to board execution.
+\item Joint exploration of NoC/interconnect and HLS parameters.
+\item A practical evaluation methodology with multi-objective scoring and Pareto analysis.
+\item A reproducible artifact structure (JSON/CSV/logs/UART traces) for post-analysis.
+\end{itemize}
+
+\section{Background and Problem Statement}
+Transformer inference requires repeated matrix multiplications that dominate latency. Offloading these kernels to FPGA IPs can improve throughput, but the gains depend on:
+\begin{itemize}
+\item kernel micro-architecture (pipeline II, unroll, partition, tile size),
+\item interconnect behavior (acceptance/issuing/register slices/strategy),
+\item system-level constraints (LUT/FF/BRAM/DSP, timing closure, software overhead).
+\end{itemize}
+
+On Zynq-7020, the design frequently operates near area limits. Therefore, an exploration strategy must rapidly reject low-value or infeasible configurations while preserving enough diversity to find performant points.
+
+\section{System Architecture}
+\subsection{Hardware Architecture}
+The hardware system targets a flat AXI topology with:
+\begin{itemize}
+\item PS Cortex-A9 as host controller,
+\item multiple HLS \texttt{matmul} instances as accelerators,
+\item AXI crossbar/NoC interconnect,
+\item BRAM-backed memory endpoints,
+\item optional MicroBlaze configuration knobs in the explored space.
+\end{itemize}
+
+\placeholderfigure{Top-level system architecture used in this work.}{arch_system}
+
+\subsection{Software Runtime}
+At runtime, the PS application:
+\begin{itemize}
+\item initializes model/tokenizer assets,
+\item dispatches accelerator calls across inference steps,
+\item collects cycle/time counters,
+\item emits structured UART logs and CSV blocks for DSE parsing.
+\end{itemize}
+
+\section{Automated Exploration Flow}
+The flow is orchestrated by a Python driver (\texttt{dse\_noc.py}) and TCL scripts. For each candidate:
+\begin{enumerate}
+\item run HLS synthesis and package IP,
+\item regenerate/reintegrate block design,
+\item configure NoC/crossbar parameters,
+\item run Vivado synthesis/implementation,
+\item build software via XSCT,
+\item program board and capture UART metrics.
+\end{enumerate}
+
+\placeholderfigure{End-to-end automation flow from HLS to board metrics.}{flow_pipeline}
+
+\section{Design Space and Optimization Strategy}
+\subsection{Explored Parameters}
+The design space includes NoC-level and HLS-level dimensions. Table~\ref{tab:space} summarizes the configurable knobs used during this study.
+
+\begin{table}[t]
+\caption{Explored Design Parameters (replace ranges if updated).}
+\label{tab:space}
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Category} & \textbf{Parameters} \\
+\hline
+NoC / Interconnect & topology, strategy, register slices, \\
+& acceptance/issuing, data width, clock period, \\
+& BRAM aperture (\texttt{bram\_kb}), MicroBlaze options \\
+\hline
+HLS Kernel & pipeline II, unroll factor, partition factor, \\
+& HLS clock, tile size \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Search Method}
+NSGA-II is used to balance exploitation and diversity under an evaluation budget. Let performance, area, and power objectives be:
+\begin{equation}
+\mathbf{f}(x) = \left[f_{\text{perf}}(x), f_{\text{area}}(x), f_{\text{power}}(x)\right]
+\end{equation}
+where \(x\) is a design point. Non-dominated sorting and crowding distance select the next generation.
+
+For reporting convenience, a scalar score can be computed as:
+\begin{equation}
+S(x) = w_p f_{\text{perf}}(x) + w_a f_{\text{area}}(x) + w_w f_{\text{power}}(x)
+\end{equation}
+with project-defined weights \(w_p = 0.5\), \(w_a = 0.3\), and \(w_w = 0.2\).
+
+\section{Experimental Setup}
+\subsection{Platform and Tools}
+\begin{itemize}
+\item Board: ZedBoard (Zynq-7020)
+\item Vivado / Vivado HLS: 2019.1
+\item XSCT / XSDB for software build and programming
+\item UART benchmark capture at \texttt{115200} baud
+\end{itemize}
+
+\subsection{Workload}
+\begin{itemize}
+\item Model: TinyStories-15M (INT8-oriented deployment path)
+\item Prompt length: \texttt{9} tokens
+\item Generated tokens: \texttt{20}
+\item Reported metrics: cycles, inference time, matmul calls, mTokens/s
+\end{itemize}
+
+\subsection{Evaluation Budget}
+\begin{itemize}
+\item Search strategy: NSGA-II
+\item Aggregated campaign: \texttt{39} DSE runs, \texttt{202} evaluated \texttt{full\_*} design points
+\item Representative per-run budget: up to \texttt{30} evaluated candidates
+\item Random seed: \texttt{42}
+\end{itemize}
+
+\section{Results}
+\subsection{Design Feasibility and Failure Modes}
+Figure~\ref{fig:status_distribution} reports the proportion of successful and failed points. Over the aggregated dataset, 22 out of 202 \texttt{full\_*} configurations were successful, corresponding to a success rate of 10.9\%. The dominant failure classes were \texttt{FAIL} (74 points), \texttt{LUT\_OVERUTIL\_FAIL} (25), \texttt{HLS\_FAIL} (22), \texttt{PRUNED\_LUT\_OVERUTIL} (21), \texttt{PRE\_IMPL\_RESOURCE\_OVERFLOW} (13), and \texttt{SYNTH\_FAIL} (11). This confirms that resource feasibility and tool closure, rather than search budget alone, are the main limiting factors.
+
+\begin{figure}[t]
+\centering
+\fbox{
+\parbox[c][4.0cm][c]{0.95\columnwidth}{
+\centering
+\textbf{Placeholder Figure}\\
+Status distribution (bar or pie chart)\\
+\texttt{[Insert from dse\_report / CSV]}
+}
+}
+\caption{Status distribution across evaluated design points.}
+\label{fig:status_distribution}
+\end{figure}
+
+\subsection{Performance Comparison}
+Table~\ref{tab:perf_compare} compares the validated CPU-only reference path against the best NoC-accelerated result. The best archived NoC point, \texttt{full\_0344}, used 6 hardware \texttt{matmul} instances and completed the benchmark in 15,025,822 \(\mu\)s while sustaining 1930 mTokens/s.
+
+\begin{table}[t]
+\caption{CPU vs Hardware Acceleration.}
+\label{tab:perf_compare}
+\centering
+\begin{tabular}{|l|c|c|}
+\hline
+\textbf{Mode} & \textbf{mTokens/s} & \textbf{Prompt / Gen}  \\
+\hline
+CPU-only & \texttt{1167} & \texttt{9 / 20}  \\
+\hline
+HW NoC + matmul & \texttt{1930} & \texttt{9 / 20}  \\
+\hline
+Speedup & \texttt{1.65}x & --  \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Area/Timing/Power Trade-offs}
+Figure~\ref{fig:pareto} shows the Pareto trade-offs obtained from the aggregated DSE campaign. Valid points cluster in a narrow region between approximately 103 and 114 MHz, indicating that performance improvements are obtained under heavy area pressure rather than through large timing-margin gains.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{pareto_front_3d.png}
+\caption{Pareto front and dominated points from DSE runs.}
+\label{fig:pareto}
+\end{figure}
+
+\subsection{Top Configurations}
+Table~\ref{tab:top_configs} lists the three best configurations according to the combined score used in the DSE report.
+
+\begin{table}[t]
+\caption{Top Configurations from the aggregated campaign.}
+\label{tab:top_configs}
+\centering
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+\textbf{ID} & \textbf{Fmax} & \textbf{LUT\%} & \textbf{DSP\%} & \textbf{Power W} & \textbf{Score} \\
+\hline
+\texttt{full\_0344} & \texttt{114.3} & \texttt{86.8} & \texttt{43.6} & \texttt{2.761} & \texttt{1879.7501} \\
+\hline
+\texttt{full\_32257} & \texttt{112.7} & \texttt{90.0} & \texttt{43.6} & \texttt{2.833} & \texttt{1880.1913} \\
+\hline
+\texttt{full\_0356} & \texttt{114.3} & \texttt{86.8} & \texttt{43.6} & \texttt{2.761} & \texttt{1881.2695} \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\begin{itemize}
+\item LUT pressure is the dominant implementation constraint: even the best valid points use 86.8--90.0\% of available LUTs.
+\item The search space is feasibility-limited: only 22 out of 202 evaluated \texttt{full\_*} points completed successfully.
+\item The best-performing region clusters around 6 \texttt{matmul} accelerators, \texttt{tile\_size}=16, II=1, and moderate interconnect aggressiveness rather than the most extreme settings.
+\item Timing closure remains challenging even for top-ranked points; the best aggregate configuration still reports an implementation WNS of -1.751 ns.
+\end{itemize}
+
+Practical engineering insight from this project is that valid acceleration points are found only when kernel-level parallelism and NoC aggressiveness are co-optimized under strict FPGA resource constraints.
+
+\section{Threats to Validity and Reproducibility}
+\begin{itemize}
+\item Single-board evaluation may underrepresent process/temperature variation.
+\item UART-based timing parsing can include host-side overhead if not isolated.
+\item HLS and implementation tool versions can shift resource/timing results.
+\item Randomized search requires fixed seeds and run metadata archival.
+\end{itemize}
+
+To improve reproducibility, archive:
+\begin{itemize}
+\item exact commit hash,
+\item toolchain versions,
+\item CLI arguments,
+\item generated JSON/CSV and raw logs per configuration.
+\end{itemize}
+
+\section{Conclusion and Future Work}
+This work demonstrates a practical FPGA DSE framework that links architecture tuning to board-level LLM inference outcomes. The methodology enables rapid iteration from HLS directives to measured runtime metrics while capturing multi-objective trade-offs. In the current dataset, the best validated NoC configuration achieved 1930 mTokens/s versus 1167 mTokens/s for the CPU-only reference, while reaching 114.3 MHz post-route Fmax at 86.8\% LUT utilization.
+
+Future work includes:
+\begin{itemize}
+\item tighter memory hierarchy optimization,
+\item improved kernel dataflow and quantization-aware scheduling,
+\item adaptive search-space shaping from online failure analytics,
+\item extension to larger model variants and multi-kernel pipelines.
+\end{itemize}
+
+\begin{thebibliography}{00}
+\bibitem{vaswani2017}
+A. Vaswani \textit{et al.}, ``Attention Is All You Need,'' in \textit{Proc. NeurIPS}, 2017.
+
+\bibitem{axiprotocol}
+Arm, ``AMBA AXI and ACE Protocol Specification,'' 2013.
+
+\bibitem{xilinx_vivado}
+Xilinx, ``Vivado Design Suite User Guide,'' 2019.
+
+\bibitem{xilinx_hls}
+Xilinx, ``Vivado High-Level Synthesis User Guide,'' 2019.
+
+\bibitem{nsga2}
+K. Deb, A. Pratap, S. Agarwal, and T. Meyarivan, ``A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II,'' \textit{IEEE Trans. Evol. Comput.}, vol. 6, no. 2, pp. 182--197, 2002.
+\end{thebibliography}
+
+\end{document}

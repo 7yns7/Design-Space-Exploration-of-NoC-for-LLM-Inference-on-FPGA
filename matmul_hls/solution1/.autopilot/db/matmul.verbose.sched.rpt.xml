@@ -1,0 +1,49 @@
+<profile>
+
+<section name = "Vivado HLS Report for 'matmul'" level="0">
+<item name = "Date">Thu Feb  5 13:26:26 2026
+</item>
+<item name = "Version">2019.1 (Build 2552052 on Fri May 24 15:28:33 MDT 2019)</item>
+<item name = "Project">matmul_hls</item>
+<item name = "Solution">solution1</item>
+<item name = "Product family">zynq</item>
+<item name = "Target device">xc7z020-clg484-1</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing (ns)">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">10.00, 8.750, 1.25</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency (clock cycles)">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="6">, min, max, min, max, Type</keys>
+<column name="">8, 323, 8, 323, none</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="7">Instance, Module, min, max, min, max, Type</keys>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- LOAD_A_ROW_LOAD_A_COL">0, 83, 21, 1, 1, 0 ~ 64, yes</column>
+<column name="- LOAD_B_ROW_LOAD_B_COL">0, 83, 21, 1, 1, 0 ~ 64, yes</column>
+<column name="- COMPUTE_I_COMPUTE_J">0, 68, 6, 1, 1, 0 ~ 64, yes</column>
+<column name="- STORE_C_ROW_STORE_C_COL">0, 81, 19, 1, 1, 0 ~ 64, yes</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+</profile>

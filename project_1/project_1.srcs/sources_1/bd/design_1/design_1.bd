@@ -1,0 +1,2127 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x8CD45BA591A6CF52",
+      "device": "xc7z020clg484-1",
+      "name": "design_1",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "None",
+      "tool_version": "2020.2",
+      "validated": "true"
+    },
+    "design_tree": {
+      "myipAxi4_0": "",
+      "myipAxi4_1": "",
+      "myipAxi4_2": "",
+      "myipAxi4_3": "",
+      "myipAxi4_4": "",
+      "myipAxi4_5": "",
+      "myipAxi4_6": "",
+      "myipAxi4_7": "",
+      "blk_mem_gen_3": "",
+      "blk_mem_gen_4": "",
+      "blk_mem_gen_5": "",
+      "blk_mem_gen_6": "",
+      "blk_mem_gen_7": "",
+      "axi_crossbar_0": "",
+      "blk_mem_gen_0": "",
+      "blk_mem_gen_1": "",
+      "blk_mem_gen_2": "",
+      "axi_bram_ctrl_0": "",
+      "axi_bram_ctrl_1": "",
+      "axi_bram_ctrl_2": "",
+      "axi_bram_ctrl_3": "",
+      "axi_bram_ctrl_4": "",
+      "axi_bram_ctrl_5": "",
+      "axi_bram_ctrl_6": "",
+      "axi_bram_ctrl_7": ""
+    },
+    "ports": {
+      "m00_axi_init_axi_txn_0": {
+        "direction": "I"
+      },
+      "m00_axi_init_axi_txn_1": {
+        "direction": "I"
+      },
+      "m00_axi_init_axi_txn_2": {
+        "direction": "I"
+      },
+      "m00_axi_init_axi_txn_3": {
+        "direction": "I"
+      },
+      "m00_axi_init_axi_txn_4": {
+        "direction": "I"
+      },
+      "m00_axi_init_axi_txn_5": {
+        "direction": "I"
+      },
+      "m00_axi_init_axi_txn_6": {
+        "direction": "I"
+      },
+      "m00_axi_init_axi_txn_7": {
+        "direction": "I"
+      },
+      "m00_axi_aclk_1": {
+        "type": "clk",
+        "direction": "I",
+        "parameters": {
+          "ASSOCIATED_RESET": {
+            "value": "m00_axi_aresetn_0",
+            "value_src": "default"
+          },
+          "CLK_DOMAIN": {
+            "value": "design_1_m00_axi_aclk_1",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "100000000",
+            "value_src": "default"
+          },
+          "FREQ_TOLERANCE_HZ": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.000",
+            "value_src": "default"
+          }
+        }
+      },
+      "m00_axi_aresetn_0": {
+        "type": "rst",
+        "direction": "I",
+        "parameters": {
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "POLARITY": {
+            "value": "ACTIVE_LOW",
+            "value_src": "default"
+          }
+        }
+      }
+    },
+    "components": {
+      "myipAxi4_0": {
+        "vlnv": "cea.fr:user:myipAxi4:1.0",
+        "xci_name": "design_1_myipAxi4_0_1",
+        "parameters": {
+          "C_M00_AXI_BURST_LEN": {
+            "value": "16"
+          },
+          "C_M00_AXI_TARGET_SLAVE_BASE_ADDR": {
+            "value": "0xC0000000"
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "M00_AXI": {
+              "range": "4G",
+              "width": "32"
+            }
+          }
+        },
+        "interface_ports": {
+          "M00_AXI": {
+            "mode": "Master",
+            "address_space_ref": "M00_AXI",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          }
+        }
+      },
+      "myipAxi4_1": {
+        "vlnv": "cea.fr:user:myipAxi4:1.0",
+        "xci_name": "design_1_myipAxi4_1_0",
+        "parameters": {
+          "C_M00_AXI_BURST_LEN": {
+            "value": "32"
+          },
+          "C_M00_AXI_TARGET_SLAVE_BASE_ADDR": {
+            "value": "0xC2000000"
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "M00_AXI": {
+              "range": "4G",
+              "width": "32"
+            }
+          }
+        },
+        "interface_ports": {
+          "M00_AXI": {
+            "mode": "Master",
+            "address_space_ref": "M00_AXI",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          }
+        }
+      },
+      "myipAxi4_2": {
+        "vlnv": "cea.fr:user:myipAxi4:1.0",
+        "xci_name": "design_1_myipAxi4_2_0",
+        "parameters": {
+          "C_M00_AXI_BURST_LEN": {
+            "value": "32"
+          },
+          "C_M00_AXI_TARGET_SLAVE_BASE_ADDR": {
+            "value": "0xC4000000"
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "M00_AXI": {
+              "range": "4G",
+              "width": "32"
+            }
+          }
+        },
+        "interface_ports": {
+          "M00_AXI": {
+            "mode": "Master",
+            "address_space_ref": "M00_AXI",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          }
+        }
+      },
+      "myipAxi4_3": {
+        "vlnv": "cea.fr:user:myipAxi4:1.0",
+        "xci_name": "design_1_myipAxi4_3_0",
+        "parameters": {
+          "C_M00_AXI_BURST_LEN": {
+            "value": "32"
+          },
+          "C_M00_AXI_TARGET_SLAVE_BASE_ADDR": {
+            "value": "0xC6000000"
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "M00_AXI": {
+              "range": "4G",
+              "width": "32"
+            }
+          }
+        },
+        "interface_ports": {
+          "M00_AXI": {
+            "mode": "Master",
+            "address_space_ref": "M00_AXI",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          }
+        }
+      },
+      "myipAxi4_4": {
+        "vlnv": "cea.fr:user:myipAxi4:1.0",
+        "xci_name": "design_1_myipAxi4_4_0",
+        "parameters": {
+          "C_M00_AXI_BURST_LEN": {
+            "value": "16"
+          },
+          "C_M00_AXI_TARGET_SLAVE_BASE_ADDR": {
+            "value": "0xC8000000"
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "M00_AXI": {
+              "range": "4G",
+              "width": "32"
+            }
+          }
+        },
+        "interface_ports": {
+          "M00_AXI": {
+            "mode": "Master",
+            "address_space_ref": "M00_AXI",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          }
+        }
+      },
+      "myipAxi4_5": {
+        "vlnv": "cea.fr:user:myipAxi4:1.0",
+        "xci_name": "design_1_myipAxi4_5_0",
+        "parameters": {
+          "C_M00_AXI_BURST_LEN": {
+            "value": "32"
+          },
+          "C_M00_AXI_TARGET_SLAVE_BASE_ADDR": {
+            "value": "0xCE000000"
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "M00_AXI": {
+              "range": "4G",
+              "width": "32"
+            }
+          }
+        },
+        "interface_ports": {
+          "M00_AXI": {
+            "mode": "Master",
+            "address_space_ref": "M00_AXI",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          }
+        }
+      },
+      "myipAxi4_6": {
+        "vlnv": "cea.fr:user:myipAxi4:1.0",
+        "xci_name": "design_1_myipAxi4_6_0",
+        "parameters": {
+          "C_M00_AXI_BURST_LEN": {
+            "value": "32"
+          },
+          "C_M00_AXI_TARGET_SLAVE_BASE_ADDR": {
+            "value": "0xCA000000"
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "M00_AXI": {
+              "range": "4G",
+              "width": "32"
+            }
+          }
+        },
+        "interface_ports": {
+          "M00_AXI": {
+            "mode": "Master",
+            "address_space_ref": "M00_AXI",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          }
+        }
+      },
+      "myipAxi4_7": {
+        "vlnv": "cea.fr:user:myipAxi4:1.0",
+        "xci_name": "design_1_myipAxi4_7_0",
+        "parameters": {
+          "C_M00_AXI_BURST_LEN": {
+            "value": "32"
+          },
+          "C_M00_AXI_TARGET_SLAVE_BASE_ADDR": {
+            "value": "0xCC000000"
+          }
+        },
+        "addressing": {
+          "address_spaces": {
+            "M00_AXI": {
+              "range": "4G",
+              "width": "32"
+            }
+          }
+        },
+        "interface_ports": {
+          "M00_AXI": {
+            "mode": "Master",
+            "address_space_ref": "M00_AXI",
+            "base_address": {
+              "minimum": "0x00000000",
+              "maximum": "0xFFFFFFFF",
+              "width": "32"
+            }
+          }
+        }
+      },
+      "blk_mem_gen_3": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "xci_name": "design_1_blk_mem_gen_3_0",
+        "parameters": {
+          "EN_SAFETY_CKT": {
+            "value": "false"
+          }
+        }
+      },
+      "blk_mem_gen_4": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "xci_name": "design_1_blk_mem_gen_4_0",
+        "parameters": {
+          "EN_SAFETY_CKT": {
+            "value": "false"
+          }
+        }
+      },
+      "blk_mem_gen_5": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "xci_name": "design_1_blk_mem_gen_5_0",
+        "parameters": {
+          "EN_SAFETY_CKT": {
+            "value": "false"
+          }
+        }
+      },
+      "blk_mem_gen_6": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "xci_name": "design_1_blk_mem_gen_6_0",
+        "parameters": {
+          "EN_SAFETY_CKT": {
+            "value": "false"
+          }
+        }
+      },
+      "blk_mem_gen_7": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "xci_name": "design_1_blk_mem_gen_7_0",
+        "parameters": {
+          "EN_SAFETY_CKT": {
+            "value": "false"
+          }
+        }
+      },
+      "axi_crossbar_0": {
+        "vlnv": "xilinx.com:ip:axi_crossbar:2.1",
+        "xci_name": "design_1_axi_crossbar_0_0",
+        "parameters": {
+          "ADDR_WIDTH": {
+            "value": "32"
+          },
+          "M00_A00_BASE_ADDR": {
+            "value": "0x00000000C2000000"
+          },
+          "M00_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M00_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A00_BASE_ADDR": {
+            "value": "0x00000000C4000000"
+          },
+          "M01_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M01_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A00_BASE_ADDR": {
+            "value": "0x00000000C6000000"
+          },
+          "M02_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M02_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A00_BASE_ADDR": {
+            "value": "0x00000000C8000000"
+          },
+          "M03_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M03_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A00_BASE_ADDR": {
+            "value": "0x00000000CA000000"
+          },
+          "M04_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M04_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A00_BASE_ADDR": {
+            "value": "0x00000000CC000000"
+          },
+          "M05_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M05_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A00_BASE_ADDR": {
+            "value": "0x00000000CE000000"
+          },
+          "M06_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M06_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A00_BASE_ADDR": {
+            "value": "0x00000000D0000000"
+          },
+          "M07_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M07_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A00_ADDR_WIDTH": {
+            "value": "0"
+          },
+          "M08_A00_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M08_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A00_ADDR_WIDTH": {
+            "value": "0"
+          },
+          "M09_A00_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M09_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A00_ADDR_WIDTH": {
+            "value": "0"
+          },
+          "M10_A00_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M10_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A00_ADDR_WIDTH": {
+            "value": "0"
+          },
+          "M11_A00_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M11_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A00_ADDR_WIDTH": {
+            "value": "0"
+          },
+          "M12_A00_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M12_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A00_ADDR_WIDTH": {
+            "value": "0"
+          },
+          "M13_A00_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M13_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A00_ADDR_WIDTH": {
+            "value": "0"
+          },
+          "M14_A00_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M14_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A00_ADDR_WIDTH": {
+            "value": "0"
+          },
+          "M15_A00_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A01_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A02_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A03_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A04_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A05_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A06_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A07_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A08_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A09_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A10_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A11_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A12_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A13_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A14_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "M15_A15_BASE_ADDR": {
+            "value": "0xffffffffffffffff"
+          },
+          "NUM_MI": {
+            "value": "8"
+          },
+          "NUM_SI": {
+            "value": "8"
+          },
+          "S01_BASE_ID": {
+            "value": "0x00000002"
+          },
+          "S02_BASE_ID": {
+            "value": "0x00000004"
+          },
+          "S03_BASE_ID": {
+            "value": "0x00000006"
+          },
+          "S03_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S04_BASE_ID": {
+            "value": "0x00000008"
+          },
+          "S04_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S05_BASE_ID": {
+            "value": "0x0000000a"
+          },
+          "S05_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S06_BASE_ID": {
+            "value": "0x0000000c"
+          },
+          "S06_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S07_BASE_ID": {
+            "value": "0x0000000e"
+          },
+          "S07_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S08_BASE_ID": {
+            "value": "0x00000010"
+          },
+          "S08_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S09_BASE_ID": {
+            "value": "0x00000012"
+          },
+          "S09_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S10_BASE_ID": {
+            "value": "0x00000014"
+          },
+          "S10_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S11_BASE_ID": {
+            "value": "0x00000016"
+          },
+          "S11_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S12_BASE_ID": {
+            "value": "0x00000018"
+          },
+          "S12_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S13_BASE_ID": {
+            "value": "0x0000001a"
+          },
+          "S13_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S14_BASE_ID": {
+            "value": "0x0000001c"
+          },
+          "S14_THREAD_ID_WIDTH": {
+            "value": "1"
+          },
+          "S15_BASE_ID": {
+            "value": "0x0000001e"
+          },
+          "S15_THREAD_ID_WIDTH": {
+            "value": "1"
+          }
+        },
+        "interface_ports": {
+          "S00_AXI": {
+            "mode": "Slave",
+            "bridges": [
+              "M00_AXI",
+              "M01_AXI",
+              "M02_AXI",
+              "M03_AXI",
+              "M04_AXI",
+              "M05_AXI",
+              "M06_AXI",
+              "M07_AXI"
+            ]
+          },
+          "S01_AXI": {
+            "mode": "Slave",
+            "bridges": [
+              "M00_AXI",
+              "M01_AXI",
+              "M02_AXI",
+              "M03_AXI",
+              "M04_AXI",
+              "M05_AXI",
+              "M06_AXI",
+              "M07_AXI"
+            ]
+          },
+          "S02_AXI": {
+            "mode": "Slave",
+            "bridges": [
+              "M00_AXI",
+              "M01_AXI",
+              "M02_AXI",
+              "M03_AXI",
+              "M04_AXI",
+              "M05_AXI",
+              "M06_AXI",
+              "M07_AXI"
+            ]
+          },
+          "S03_AXI": {
+            "mode": "Slave",
+            "bridges": [
+              "M00_AXI",
+              "M01_AXI",
+              "M02_AXI",
+              "M03_AXI",
+              "M04_AXI",
+              "M05_AXI",
+              "M06_AXI",
+              "M07_AXI"
+            ]
+          },
+          "S04_AXI": {
+            "mode": "Slave",
+            "bridges": [
+              "M00_AXI",
+              "M01_AXI",
+              "M02_AXI",
+              "M03_AXI",
+              "M04_AXI",
+              "M05_AXI",
+              "M06_AXI",
+              "M07_AXI"
+            ]
+          },
+          "S05_AXI": {
+            "mode": "Slave",
+            "bridges": [
+              "M00_AXI",
+              "M01_AXI",
+              "M02_AXI",
+              "M03_AXI",
+              "M04_AXI",
+              "M05_AXI",
+              "M06_AXI",
+              "M07_AXI"
+            ]
+          },
+          "S06_AXI": {
+            "mode": "Slave",
+            "bridges": [
+              "M00_AXI",
+              "M01_AXI",
+              "M02_AXI",
+              "M03_AXI",
+              "M04_AXI",
+              "M05_AXI",
+              "M06_AXI",
+              "M07_AXI"
+            ]
+          },
+          "S07_AXI": {
+            "mode": "Slave",
+            "bridges": [
+              "M00_AXI",
+              "M01_AXI",
+              "M02_AXI",
+              "M03_AXI",
+              "M04_AXI",
+              "M05_AXI",
+              "M06_AXI",
+              "M07_AXI"
+            ]
+          }
+        }
+      },
+      "blk_mem_gen_0": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "xci_name": "design_1_blk_mem_gen_0_0",
+        "parameters": {
+          "EN_SAFETY_CKT": {
+            "value": "false"
+          }
+        }
+      },
+      "blk_mem_gen_1": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "xci_name": "design_1_blk_mem_gen_1_0",
+        "parameters": {
+          "EN_SAFETY_CKT": {
+            "value": "false"
+          }
+        }
+      },
+      "blk_mem_gen_2": {
+        "vlnv": "xilinx.com:ip:blk_mem_gen:8.4",
+        "xci_name": "design_1_blk_mem_gen_2_0",
+        "parameters": {
+          "EN_SAFETY_CKT": {
+            "value": "false"
+          }
+        }
+      },
+      "axi_bram_ctrl_0": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "xci_name": "design_1_axi_bram_ctrl_0_4",
+        "parameters": {
+          "SINGLE_PORT_BRAM": {
+            "value": "1"
+          }
+        }
+      },
+      "axi_bram_ctrl_1": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "xci_name": "design_1_axi_bram_ctrl_0_5",
+        "parameters": {
+          "SINGLE_PORT_BRAM": {
+            "value": "1"
+          }
+        }
+      },
+      "axi_bram_ctrl_2": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "xci_name": "design_1_axi_bram_ctrl_0_6",
+        "parameters": {
+          "SINGLE_PORT_BRAM": {
+            "value": "1"
+          }
+        }
+      },
+      "axi_bram_ctrl_3": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "xci_name": "design_1_axi_bram_ctrl_0_7",
+        "parameters": {
+          "SINGLE_PORT_BRAM": {
+            "value": "1"
+          }
+        }
+      },
+      "axi_bram_ctrl_4": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "xci_name": "design_1_axi_bram_ctrl_0_8",
+        "parameters": {
+          "SINGLE_PORT_BRAM": {
+            "value": "1"
+          }
+        }
+      },
+      "axi_bram_ctrl_5": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "xci_name": "design_1_axi_bram_ctrl_0_9",
+        "parameters": {
+          "SINGLE_PORT_BRAM": {
+            "value": "1"
+          }
+        }
+      },
+      "axi_bram_ctrl_6": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "xci_name": "design_1_axi_bram_ctrl_0_10",
+        "parameters": {
+          "SINGLE_PORT_BRAM": {
+            "value": "1"
+          }
+        }
+      },
+      "axi_bram_ctrl_7": {
+        "vlnv": "xilinx.com:ip:axi_bram_ctrl:4.1",
+        "xci_name": "design_1_axi_bram_ctrl_0_11",
+        "parameters": {
+          "SINGLE_PORT_BRAM": {
+            "value": "1"
+          }
+        }
+      }
+    },
+    "interface_nets": {
+      "axi_bram_ctrl_3_BRAM_PORTA": {
+        "interface_ports": [
+          "axi_bram_ctrl_3/BRAM_PORTA",
+          "blk_mem_gen_3/BRAM_PORTA"
+        ]
+      },
+      "myipAxi4_1_M00_AXI": {
+        "interface_ports": [
+          "myipAxi4_1/M00_AXI",
+          "axi_crossbar_0/S01_AXI"
+        ]
+      },
+      "axi_bram_ctrl_2_BRAM_PORTA": {
+        "interface_ports": [
+          "axi_bram_ctrl_2/BRAM_PORTA",
+          "blk_mem_gen_2/BRAM_PORTA"
+        ]
+      },
+      "myipAxi4_3_M00_AXI": {
+        "interface_ports": [
+          "myipAxi4_3/M00_AXI",
+          "axi_crossbar_0/S03_AXI"
+        ]
+      },
+      "myipAxi4_6_M00_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/S06_AXI",
+          "myipAxi4_6/M00_AXI"
+        ]
+      },
+      "axi_bram_ctrl_5_BRAM_PORTA": {
+        "interface_ports": [
+          "axi_bram_ctrl_5/BRAM_PORTA",
+          "blk_mem_gen_5/BRAM_PORTA"
+        ]
+      },
+      "axi_crossbar_0_M05_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M05_AXI",
+          "axi_bram_ctrl_5/S_AXI"
+        ]
+      },
+      "axi_bram_ctrl_4_BRAM_PORTA": {
+        "interface_ports": [
+          "axi_bram_ctrl_4/BRAM_PORTA",
+          "blk_mem_gen_4/BRAM_PORTA"
+        ]
+      },
+      "myipAxi4_5_M00_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/S05_AXI",
+          "myipAxi4_5/M00_AXI"
+        ]
+      },
+      "myipAxi4_7_M00_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/S07_AXI",
+          "myipAxi4_7/M00_AXI"
+        ]
+      },
+      "axi_bram_ctrl_6_BRAM_PORTA": {
+        "interface_ports": [
+          "axi_bram_ctrl_6/BRAM_PORTA",
+          "blk_mem_gen_6/BRAM_PORTA"
+        ]
+      },
+      "axi_bram_ctrl_0_BRAM_PORTA": {
+        "interface_ports": [
+          "axi_bram_ctrl_0/BRAM_PORTA",
+          "blk_mem_gen_0/BRAM_PORTA"
+        ]
+      },
+      "axi_crossbar_0_M04_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M04_AXI",
+          "axi_bram_ctrl_4/S_AXI"
+        ]
+      },
+      "axi_bram_ctrl_7_BRAM_PORTA": {
+        "interface_ports": [
+          "axi_bram_ctrl_7/BRAM_PORTA",
+          "blk_mem_gen_7/BRAM_PORTA"
+        ]
+      },
+      "myipAxi4_2_M00_AXI": {
+        "interface_ports": [
+          "myipAxi4_2/M00_AXI",
+          "axi_crossbar_0/S02_AXI"
+        ]
+      },
+      "axi_crossbar_0_M07_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M07_AXI",
+          "axi_bram_ctrl_7/S_AXI"
+        ]
+      },
+      "myipAxi4_4_M00_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/S04_AXI",
+          "myipAxi4_4/M00_AXI"
+        ]
+      },
+      "axi_crossbar_0_M03_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M03_AXI",
+          "axi_bram_ctrl_3/S_AXI"
+        ]
+      },
+      "axi_crossbar_0_M06_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M06_AXI",
+          "axi_bram_ctrl_6/S_AXI"
+        ]
+      },
+      "axi_crossbar_0_M02_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M02_AXI",
+          "axi_bram_ctrl_2/S_AXI"
+        ]
+      },
+      "axi_crossbar_0_M00_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M00_AXI",
+          "axi_bram_ctrl_0/S_AXI"
+        ]
+      },
+      "myipAxi4_0_M00_AXI": {
+        "interface_ports": [
+          "myipAxi4_0/M00_AXI",
+          "axi_crossbar_0/S00_AXI"
+        ]
+      },
+      "axi_bram_ctrl_1_BRAM_PORTA": {
+        "interface_ports": [
+          "axi_bram_ctrl_1/BRAM_PORTA",
+          "blk_mem_gen_1/BRAM_PORTA"
+        ]
+      },
+      "axi_crossbar_0_M01_AXI": {
+        "interface_ports": [
+          "axi_crossbar_0/M01_AXI",
+          "axi_bram_ctrl_1/S_AXI"
+        ]
+      }
+    },
+    "nets": {
+      "Net1": {
+        "ports": [
+          "m00_axi_aresetn_0",
+          "myipAxi4_0/m00_axi_aresetn",
+          "myipAxi4_1/m00_axi_aresetn",
+          "myipAxi4_2/m00_axi_aresetn",
+          "myipAxi4_3/m00_axi_aresetn",
+          "myipAxi4_4/m00_axi_aresetn",
+          "myipAxi4_5/m00_axi_aresetn",
+          "myipAxi4_6/m00_axi_aresetn",
+          "myipAxi4_7/m00_axi_aresetn",
+          "axi_bram_ctrl_0/s_axi_aresetn",
+          "axi_crossbar_0/aresetn",
+          "axi_bram_ctrl_1/s_axi_aresetn",
+          "axi_bram_ctrl_2/s_axi_aresetn",
+          "axi_bram_ctrl_3/s_axi_aresetn",
+          "axi_bram_ctrl_4/s_axi_aresetn",
+          "axi_bram_ctrl_5/s_axi_aresetn",
+          "axi_bram_ctrl_6/s_axi_aresetn",
+          "axi_bram_ctrl_7/s_axi_aresetn"
+        ]
+      },
+      "m00_axi_init_axi_txn_0_1": {
+        "ports": [
+          "m00_axi_init_axi_txn_0",
+          "myipAxi4_0/m00_axi_init_axi_txn"
+        ]
+      },
+      "m00_axi_init_axi_txn_1_1": {
+        "ports": [
+          "m00_axi_init_axi_txn_1",
+          "myipAxi4_1/m00_axi_init_axi_txn"
+        ]
+      },
+      "m00_axi_init_axi_txn_2_1": {
+        "ports": [
+          "m00_axi_init_axi_txn_2",
+          "myipAxi4_2/m00_axi_init_axi_txn"
+        ]
+      },
+      "m00_axi_init_axi_txn_3_1": {
+        "ports": [
+          "m00_axi_init_axi_txn_3",
+          "myipAxi4_3/m00_axi_init_axi_txn"
+        ]
+      },
+      "m00_axi_init_axi_txn_4_1": {
+        "ports": [
+          "m00_axi_init_axi_txn_4",
+          "myipAxi4_4/m00_axi_init_axi_txn"
+        ]
+      },
+      "m00_axi_init_axi_txn_5_1": {
+        "ports": [
+          "m00_axi_init_axi_txn_5",
+          "myipAxi4_5/m00_axi_init_axi_txn"
+        ]
+      },
+      "m00_axi_init_axi_txn_6_1": {
+        "ports": [
+          "m00_axi_init_axi_txn_6",
+          "myipAxi4_6/m00_axi_init_axi_txn"
+        ]
+      },
+      "m00_axi_init_axi_txn_7_1": {
+        "ports": [
+          "m00_axi_init_axi_txn_7",
+          "myipAxi4_7/m00_axi_init_axi_txn"
+        ]
+      },
+      "Net": {
+        "ports": [
+          "m00_axi_aclk_1",
+          "myipAxi4_0/m00_axi_aclk",
+          "myipAxi4_1/m00_axi_aclk",
+          "myipAxi4_2/m00_axi_aclk",
+          "myipAxi4_3/m00_axi_aclk",
+          "myipAxi4_4/m00_axi_aclk",
+          "myipAxi4_5/m00_axi_aclk",
+          "myipAxi4_6/m00_axi_aclk",
+          "myipAxi4_7/m00_axi_aclk",
+          "axi_bram_ctrl_0/s_axi_aclk",
+          "axi_crossbar_0/aclk",
+          "axi_bram_ctrl_1/s_axi_aclk",
+          "axi_bram_ctrl_2/s_axi_aclk",
+          "axi_bram_ctrl_3/s_axi_aclk",
+          "axi_bram_ctrl_4/s_axi_aclk",
+          "axi_bram_ctrl_5/s_axi_aclk",
+          "axi_bram_ctrl_6/s_axi_aclk",
+          "axi_bram_ctrl_7/s_axi_aclk"
+        ]
+      }
+    },
+    "addressing": {
+      "/myipAxi4_0": {
+        "address_spaces": {
+          "M00_AXI": {
+            "segments": {
+              "SEG_axi_bram_ctrl_0_Mem0": {
+                "address_block": "/axi_bram_ctrl_0/S_AXI/Mem0",
+                "offset": "0xC0000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_1_Mem0": {
+                "address_block": "/axi_bram_ctrl_1/S_AXI/Mem0",
+                "offset": "0xC2000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_2_Mem0": {
+                "address_block": "/axi_bram_ctrl_2/S_AXI/Mem0",
+                "offset": "0xC4000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_3_Mem0": {
+                "address_block": "/axi_bram_ctrl_3/S_AXI/Mem0",
+                "offset": "0xC6000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_4_Mem0": {
+                "address_block": "/axi_bram_ctrl_4/S_AXI/Mem0",
+                "offset": "0xC8000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_5_Mem0": {
+                "address_block": "/axi_bram_ctrl_5/S_AXI/Mem0",
+                "offset": "0xCA000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_6_Mem0": {
+                "address_block": "/axi_bram_ctrl_6/S_AXI/Mem0",
+                "offset": "0xCC000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_7_Mem0": {
+                "address_block": "/axi_bram_ctrl_7/S_AXI/Mem0",
+                "offset": "0xCE000000",
+                "range": "8K"
+              }
+            }
+          }
+        }
+      },
+      "/myipAxi4_1": {
+        "address_spaces": {
+          "M00_AXI": {
+            "segments": {
+              "SEG_axi_bram_ctrl_0_Mem0": {
+                "address_block": "/axi_bram_ctrl_0/S_AXI/Mem0",
+                "offset": "0xC0000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_1_Mem0": {
+                "address_block": "/axi_bram_ctrl_1/S_AXI/Mem0",
+                "offset": "0xC2000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_2_Mem0": {
+                "address_block": "/axi_bram_ctrl_2/S_AXI/Mem0",
+                "offset": "0xC4000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_3_Mem0": {
+                "address_block": "/axi_bram_ctrl_3/S_AXI/Mem0",
+                "offset": "0xC6000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_4_Mem0": {
+                "address_block": "/axi_bram_ctrl_4/S_AXI/Mem0",
+                "offset": "0xC8000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_5_Mem0": {
+                "address_block": "/axi_bram_ctrl_5/S_AXI/Mem0",
+                "offset": "0xCA000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_6_Mem0": {
+                "address_block": "/axi_bram_ctrl_6/S_AXI/Mem0",
+                "offset": "0xCC000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_7_Mem0": {
+                "address_block": "/axi_bram_ctrl_7/S_AXI/Mem0",
+                "offset": "0xCE000000",
+                "range": "8K"
+              }
+            }
+          }
+        }
+      },
+      "/myipAxi4_2": {
+        "address_spaces": {
+          "M00_AXI": {
+            "segments": {
+              "SEG_axi_bram_ctrl_0_Mem0": {
+                "address_block": "/axi_bram_ctrl_0/S_AXI/Mem0",
+                "offset": "0xC0000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_1_Mem0": {
+                "address_block": "/axi_bram_ctrl_1/S_AXI/Mem0",
+                "offset": "0xC2000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_2_Mem0": {
+                "address_block": "/axi_bram_ctrl_2/S_AXI/Mem0",
+                "offset": "0xC4000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_3_Mem0": {
+                "address_block": "/axi_bram_ctrl_3/S_AXI/Mem0",
+                "offset": "0xC6000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_4_Mem0": {
+                "address_block": "/axi_bram_ctrl_4/S_AXI/Mem0",
+                "offset": "0xC8000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_5_Mem0": {
+                "address_block": "/axi_bram_ctrl_5/S_AXI/Mem0",
+                "offset": "0xCA000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_6_Mem0": {
+                "address_block": "/axi_bram_ctrl_6/S_AXI/Mem0",
+                "offset": "0xCC000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_7_Mem0": {
+                "address_block": "/axi_bram_ctrl_7/S_AXI/Mem0",
+                "offset": "0xCE000000",
+                "range": "8K"
+              }
+            }
+          }
+        }
+      },
+      "/myipAxi4_3": {
+        "address_spaces": {
+          "M00_AXI": {
+            "segments": {
+              "SEG_axi_bram_ctrl_0_Mem0": {
+                "address_block": "/axi_bram_ctrl_0/S_AXI/Mem0",
+                "offset": "0xC0000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_1_Mem0": {
+                "address_block": "/axi_bram_ctrl_1/S_AXI/Mem0",
+                "offset": "0xC2000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_2_Mem0": {
+                "address_block": "/axi_bram_ctrl_2/S_AXI/Mem0",
+                "offset": "0xC4000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_3_Mem0": {
+                "address_block": "/axi_bram_ctrl_3/S_AXI/Mem0",
+                "offset": "0xC6000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_4_Mem0": {
+                "address_block": "/axi_bram_ctrl_4/S_AXI/Mem0",
+                "offset": "0xC8000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_5_Mem0": {
+                "address_block": "/axi_bram_ctrl_5/S_AXI/Mem0",
+                "offset": "0xCA000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_6_Mem0": {
+                "address_block": "/axi_bram_ctrl_6/S_AXI/Mem0",
+                "offset": "0xCC000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_7_Mem0": {
+                "address_block": "/axi_bram_ctrl_7/S_AXI/Mem0",
+                "offset": "0xCE000000",
+                "range": "8K"
+              }
+            }
+          }
+        }
+      },
+      "/myipAxi4_4": {
+        "address_spaces": {
+          "M00_AXI": {
+            "segments": {
+              "SEG_axi_bram_ctrl_0_Mem0": {
+                "address_block": "/axi_bram_ctrl_0/S_AXI/Mem0",
+                "offset": "0xC0000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_1_Mem0": {
+                "address_block": "/axi_bram_ctrl_1/S_AXI/Mem0",
+                "offset": "0xC2000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_2_Mem0": {
+                "address_block": "/axi_bram_ctrl_2/S_AXI/Mem0",
+                "offset": "0xC4000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_3_Mem0": {
+                "address_block": "/axi_bram_ctrl_3/S_AXI/Mem0",
+                "offset": "0xC6000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_4_Mem0": {
+                "address_block": "/axi_bram_ctrl_4/S_AXI/Mem0",
+                "offset": "0xC8000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_5_Mem0": {
+                "address_block": "/axi_bram_ctrl_5/S_AXI/Mem0",
+                "offset": "0xCA000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_6_Mem0": {
+                "address_block": "/axi_bram_ctrl_6/S_AXI/Mem0",
+                "offset": "0xCC000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_7_Mem0": {
+                "address_block": "/axi_bram_ctrl_7/S_AXI/Mem0",
+                "offset": "0xCE000000",
+                "range": "8K"
+              }
+            }
+          }
+        }
+      },
+      "/myipAxi4_5": {
+        "address_spaces": {
+          "M00_AXI": {
+            "segments": {
+              "SEG_axi_bram_ctrl_0_Mem0": {
+                "address_block": "/axi_bram_ctrl_0/S_AXI/Mem0",
+                "offset": "0xC0000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_1_Mem0": {
+                "address_block": "/axi_bram_ctrl_1/S_AXI/Mem0",
+                "offset": "0xC2000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_2_Mem0": {
+                "address_block": "/axi_bram_ctrl_2/S_AXI/Mem0",
+                "offset": "0xC4000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_3_Mem0": {
+                "address_block": "/axi_bram_ctrl_3/S_AXI/Mem0",
+                "offset": "0xC6000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_4_Mem0": {
+                "address_block": "/axi_bram_ctrl_4/S_AXI/Mem0",
+                "offset": "0xC8000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_5_Mem0": {
+                "address_block": "/axi_bram_ctrl_5/S_AXI/Mem0",
+                "offset": "0xCA000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_6_Mem0": {
+                "address_block": "/axi_bram_ctrl_6/S_AXI/Mem0",
+                "offset": "0xCC000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_7_Mem0": {
+                "address_block": "/axi_bram_ctrl_7/S_AXI/Mem0",
+                "offset": "0xCE000000",
+                "range": "8K"
+              }
+            }
+          }
+        }
+      },
+      "/myipAxi4_6": {
+        "address_spaces": {
+          "M00_AXI": {
+            "segments": {
+              "SEG_axi_bram_ctrl_0_Mem0": {
+                "address_block": "/axi_bram_ctrl_0/S_AXI/Mem0",
+                "offset": "0xC0000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_1_Mem0": {
+                "address_block": "/axi_bram_ctrl_1/S_AXI/Mem0",
+                "offset": "0xC2000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_2_Mem0": {
+                "address_block": "/axi_bram_ctrl_2/S_AXI/Mem0",
+                "offset": "0xC4000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_3_Mem0": {
+                "address_block": "/axi_bram_ctrl_3/S_AXI/Mem0",
+                "offset": "0xC6000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_4_Mem0": {
+                "address_block": "/axi_bram_ctrl_4/S_AXI/Mem0",
+                "offset": "0xC8000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_5_Mem0": {
+                "address_block": "/axi_bram_ctrl_5/S_AXI/Mem0",
+                "offset": "0xCA000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_6_Mem0": {
+                "address_block": "/axi_bram_ctrl_6/S_AXI/Mem0",
+                "offset": "0xCC000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_7_Mem0": {
+                "address_block": "/axi_bram_ctrl_7/S_AXI/Mem0",
+                "offset": "0xCE000000",
+                "range": "8K"
+              }
+            }
+          }
+        }
+      },
+      "/myipAxi4_7": {
+        "address_spaces": {
+          "M00_AXI": {
+            "segments": {
+              "SEG_axi_bram_ctrl_0_Mem0": {
+                "address_block": "/axi_bram_ctrl_0/S_AXI/Mem0",
+                "offset": "0xC0000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_1_Mem0": {
+                "address_block": "/axi_bram_ctrl_1/S_AXI/Mem0",
+                "offset": "0xC2000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_2_Mem0": {
+                "address_block": "/axi_bram_ctrl_2/S_AXI/Mem0",
+                "offset": "0xC4000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_3_Mem0": {
+                "address_block": "/axi_bram_ctrl_3/S_AXI/Mem0",
+                "offset": "0xC6000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_4_Mem0": {
+                "address_block": "/axi_bram_ctrl_4/S_AXI/Mem0",
+                "offset": "0xC8000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_5_Mem0": {
+                "address_block": "/axi_bram_ctrl_5/S_AXI/Mem0",
+                "offset": "0xCA000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_6_Mem0": {
+                "address_block": "/axi_bram_ctrl_6/S_AXI/Mem0",
+                "offset": "0xCC000000",
+                "range": "8K"
+              },
+              "SEG_axi_bram_ctrl_7_Mem0": {
+                "address_block": "/axi_bram_ctrl_7/S_AXI/Mem0",
+                "offset": "0xCE000000",
+                "range": "8K"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

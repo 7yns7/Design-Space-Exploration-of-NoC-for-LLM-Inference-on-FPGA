@@ -1,0 +1,85 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.755325",
+   "Default View_TopLeft":"114,262",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.0.19  2019-03-26 bk=1.5019 VDI=41 GEI=35 GUI=JA:9.0 non-TLS
+#  -string -flagsOSRD
+preplace port m00_axi_init_axi_txn_0 -pg 1 -lvl 0 -x 0 -y 100 -defaultsOSRD
+preplace port m00_axi_init_axi_txn_1 -pg 1 -lvl 0 -x 0 -y 240 -defaultsOSRD
+preplace port m00_axi_init_axi_txn_2 -pg 1 -lvl 0 -x 0 -y 360 -defaultsOSRD
+preplace port m00_axi_init_axi_txn_3 -pg 1 -lvl 0 -x 0 -y 520 -defaultsOSRD
+preplace port m00_axi_init_axi_txn_4 -pg 1 -lvl 0 -x 0 -y 660 -defaultsOSRD
+preplace port m00_axi_init_axi_txn_5 -pg 1 -lvl 0 -x 0 -y 830 -defaultsOSRD
+preplace port m00_axi_init_axi_txn_6 -pg 1 -lvl 0 -x 0 -y 970 -defaultsOSRD
+preplace port m00_axi_init_axi_txn_7 -pg 1 -lvl 0 -x 0 -y 1110 -defaultsOSRD
+preplace port m00_axi_aclk_1 -pg 1 -lvl 0 -x 0 -y 390 -defaultsOSRD
+preplace port m00_axi_aresetn_0 -pg 1 -lvl 0 -x 0 -y 420 -defaultsOSRD
+preplace inst myipAxi4_0 -pg 1 -lvl 1 -x 190 -y 80 -defaultsOSRD
+preplace inst myipAxi4_1 -pg 1 -lvl 1 -x 190 -y 220 -defaultsOSRD
+preplace inst myipAxi4_2 -pg 1 -lvl 1 -x 190 -y 360 -defaultsOSRD
+preplace inst myipAxi4_3 -pg 1 -lvl 1 -x 190 -y 500 -defaultsOSRD
+preplace inst myipAxi4_4 -pg 1 -lvl 1 -x 190 -y 640 -defaultsOSRD
+preplace inst myipAxi4_5 -pg 1 -lvl 1 -x 190 -y 810 -defaultsOSRD
+preplace inst myipAxi4_6 -pg 1 -lvl 1 -x 190 -y 950 -defaultsOSRD
+preplace inst myipAxi4_7 -pg 1 -lvl 1 -x 190 -y 1090 -defaultsOSRD
+preplace inst blk_mem_gen_3 -pg 1 -lvl 4 -x 1130 -y 500 -defaultsOSRD
+preplace inst blk_mem_gen_4 -pg 1 -lvl 4 -x 1130 -y 640 -defaultsOSRD
+preplace inst blk_mem_gen_5 -pg 1 -lvl 4 -x 1130 -y 780 -defaultsOSRD
+preplace inst blk_mem_gen_6 -pg 1 -lvl 4 -x 1130 -y 1060 -defaultsOSRD
+preplace inst blk_mem_gen_7 -pg 1 -lvl 4 -x 1130 -y 920 -defaultsOSRD
+preplace inst axi_crossbar_0 -pg 1 -lvl 2 -x 540 -y 610 -defaultsOSRD
+preplace inst blk_mem_gen_0 -pg 1 -lvl 4 -x 1130 -y 220 -defaultsOSRD
+preplace inst blk_mem_gen_1 -pg 1 -lvl 4 -x 1130 -y 80 -defaultsOSRD
+preplace inst blk_mem_gen_2 -pg 1 -lvl 4 -x 1130 -y 360 -defaultsOSRD
+preplace inst axi_bram_ctrl_0 -pg 1 -lvl 3 -x 880 -y 220 -defaultsOSRD
+preplace inst axi_bram_ctrl_1 -pg 1 -lvl 3 -x 880 -y 80 -defaultsOSRD
+preplace inst axi_bram_ctrl_2 -pg 1 -lvl 3 -x 880 -y 360 -defaultsOSRD
+preplace inst axi_bram_ctrl_3 -pg 1 -lvl 3 -x 880 -y 500 -defaultsOSRD
+preplace inst axi_bram_ctrl_4 -pg 1 -lvl 3 -x 880 -y 640 -defaultsOSRD
+preplace inst axi_bram_ctrl_5 -pg 1 -lvl 3 -x 880 -y 780 -defaultsOSRD
+preplace inst axi_bram_ctrl_6 -pg 1 -lvl 3 -x 880 -y 1060 -defaultsOSRD
+preplace inst axi_bram_ctrl_7 -pg 1 -lvl 3 -x 880 -y 920 -defaultsOSRD
+preplace netloc Net1 1 0 3 40 730 350 770 700
+preplace netloc m00_axi_init_axi_txn_0_1 1 0 1 NJ 100
+preplace netloc m00_axi_init_axi_txn_1_1 1 0 1 NJ 240
+preplace netloc m00_axi_init_axi_txn_2_1 1 0 1 20J 360n
+preplace netloc m00_axi_init_axi_txn_3_1 1 0 1 NJ 520
+preplace netloc m00_axi_init_axi_txn_4_1 1 0 1 NJ 660
+preplace netloc m00_axi_init_axi_txn_5_1 1 0 1 NJ 830
+preplace netloc m00_axi_init_axi_txn_6_1 1 0 1 NJ 970
+preplace netloc m00_axi_init_axi_txn_7_1 1 0 1 NJ 1110
+preplace netloc Net 1 0 3 30 720 340 760 690
+preplace netloc axi_bram_ctrl_3_BRAM_PORTA 1 3 1 1010J 490n
+preplace netloc myipAxi4_1_M00_AXI 1 1 1 N 200
+preplace netloc axi_bram_ctrl_2_BRAM_PORTA 1 3 1 1010J 350n
+preplace netloc myipAxi4_3_M00_AXI 1 1 1 N 480
+preplace netloc myipAxi4_6_M00_AXI 1 1 1 N 930
+preplace netloc axi_bram_ctrl_5_BRAM_PORTA 1 3 1 1010J 770n
+preplace netloc axi_crossbar_0_M05_AXI 1 2 1 N 760
+preplace netloc axi_bram_ctrl_4_BRAM_PORTA 1 3 1 1010J 630n
+preplace netloc myipAxi4_5_M00_AXI 1 1 1 N 790
+preplace netloc myipAxi4_7_M00_AXI 1 1 1 N 1070
+preplace netloc axi_bram_ctrl_6_BRAM_PORTA 1 3 1 1010J 1050n
+preplace netloc axi_bram_ctrl_0_BRAM_PORTA 1 3 1 1010J 210n
+preplace netloc axi_crossbar_0_M04_AXI 1 2 1 N 620
+preplace netloc axi_bram_ctrl_7_BRAM_PORTA 1 3 1 1010J 910n
+preplace netloc myipAxi4_2_M00_AXI 1 1 1 N 340
+preplace netloc axi_crossbar_0_M07_AXI 1 2 1 N 900
+preplace netloc myipAxi4_4_M00_AXI 1 1 1 N 620
+preplace netloc axi_crossbar_0_M03_AXI 1 2 1 N 480
+preplace netloc axi_crossbar_0_M06_AXI 1 2 1 N 1040
+preplace netloc axi_crossbar_0_M02_AXI 1 2 1 N 340
+preplace netloc axi_crossbar_0_M00_AXI 1 2 1 680 200n
+preplace netloc myipAxi4_0_M00_AXI 1 1 1 340 60n
+preplace netloc axi_bram_ctrl_1_BRAM_PORTA 1 3 1 1010J 70n
+preplace netloc axi_crossbar_0_M01_AXI 1 2 1 670 60n
+levelinfo -pg 1 0 190 540 880 1130 1260
+pagesize -pg 1 -db -bbox -sgen -190 0 1260 1170
+"
+}
+{
+   "da_board_cnt":"1",
+   "da_bram_cntlr_cnt":"1",
+   "da_clkrst_cnt":"8"
+}

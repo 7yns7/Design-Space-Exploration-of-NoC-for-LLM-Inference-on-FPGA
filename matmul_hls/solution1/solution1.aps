@@ -1,0 +1,29 @@
+<AutoPilot:solution xmlns:AutoPilot="com.autoesl.autopilot.solution">
+    <name>
+        <value string="solution1"/>
+    </name>
+    <project>
+        <value string="matmul_hls"/>
+    </project>
+    <targetInfo>
+        <TargetInfo value="xc7z020:-clg484:-1"/>
+    </targetInfo>
+    <libraryList>
+        <library value="xilinx/zynq/zynq" name="DefaultPlatform"/>
+        <library value="xilinx/zynq/zynq_fpv6" name="DefaultPlatform"/>
+    </libraryList>
+    <clockList>
+        <clock name="default" period="10" default="false"/>
+    </clockList>
+    <config>
+        <config_compile pipeline_loops="64"/>
+        <config_schedule effort="high"/>
+        <config_bind effort="high"/>
+        <schedule model="matmul"/>
+        <config_export description="Matrix Multiplication Accelerator NxN" display_name="MatMul Accelerator" format="ip_catalog" library="hls" rtl="verilog" taxonomy="/ENSTA/Accelerators" vendor="ensta" version="1.0"/>
+    </config>
+    <ExportDesign askAgain="true" evaluate="false" rtl="verilog" formatName="ip_catalog">
+        <Format formatName="ip_catalog" description="Matrix Multiplication Accelerator NxN" vendor="ensta" library="hls" ipname="" version="1.0" driver_input_dir="" display_name="MatMul Accelerator" taxonomy="/ENSTA/Accelerators"/>
+    </ExportDesign>
+</AutoPilot:solution>
+

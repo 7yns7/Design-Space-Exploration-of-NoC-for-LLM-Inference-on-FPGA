@@ -1,0 +1,11 @@
+WORKFLOW_OPERATION simulation,dialog;
+
+DEFINE_MEMORY_TYPE mb0_local_mem_MEM_DEVICE [0x00002000] 32;
+
+ADDRESS_MAP microblaze_0 MICROBLAZE-LE 100 microblaze_0
+   ADDRESS_SPACE mb0_local_mem_ADDR_SPACE mb0_local_mem_MEM_DEVICE  [0x00000000:0x00001FFF] mb0_dlmb_ctrl
+     BUS_BLOCK
+      mb0_local_mem_BUS_BLK [31:0] INPUT = "design_1_mb0_local_mem_0.mem";
+     END_BUS_BLOCK;
+   END_ADDRESS_SPACE;
+END_ADDRESS_MAP;

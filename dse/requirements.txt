@@ -1,0 +1,8 @@
+# DSE NoC 8x8 + MatMul HLS
+# =========================
+# pip install matplotlib numpy pyserial
+
+matplotlib>=3.5
+numpy>=1.21
+pandas>=1.3
+pyserial>=3.5     # Requis pour le mode board (capture UART ZedBoard)
